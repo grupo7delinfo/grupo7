@@ -1,0 +1,240 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <title> {% block title %} Página de inicio {% endblock title %} </title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="apple-touch-icon" href="{% static 'assets/img/apple-icon.png' %}">
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'assets/img/favicon.ico' %}">
+
+    <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/templatemo.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/custom.css' %}">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;200;300;400;500;700;900&display=swap">
+    <link rel="stylesheet" href="{% static 'assets/css/fontawesome.min.css' %}">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.0.17/dist/sweetalert2.min.css">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light shadow">
+        <div class="container">
+
+            <a href="{% url 'index' %}" class="navbar-brand logo h1 align-self-center">
+                <img id="logo-img" src="{% static 'assets/img/logo-black.png' %}" alt="Logo" style="max-height: 50px; width: auto;">
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#templatemo_main_nav" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="align-self-center collapse navbar-collapse flex-fill d-lg-flex justify-content-lg-between" id="templatemo_main_nav">
+                
+                <div class="flex-fill">
+                    <ul class="nav navbar-nav d-flex justify-content-between mx-lg-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'index' %}">Inicio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'acerca' %}">Acerca de nosotros</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'apps.articulo:articulos' %}">Noticias</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'contacto' %}">Contacto</a>
+                        </li>
+                        {% if user.is_authenticated %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'apps.comentario:listado_comentario' %}">Lista de comentarios</a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </div>
+
+                <div class="navbar align-self-center d-flex flex-column flex-lg-row mt-3 mt-lg-0">
+                    
+                    <div class="d-lg-none w-100 mb-3">
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="inputMobileSearch" placeholder="Buscar ...">
+                            <div class="input-group-text">
+                                <i class="fa fa-fw fa-search"></i>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    {% if user.is_authenticated %}
+                        <form class="d-flex" action="{% url 'apps.usuario:logout' %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger w-100">
+                                <i class="fa fa-sign-out-alt"></i> Salir ({{ user.username }})
+                            </button>
+                        </form>
+                    {% else %}
+                        <a class="btn btn-primary text-white w-100" href="{% url 'apps.usuario:login' %}?next={{ request.path }}">
+                            <i class="fa fa-user"></i> Iniciar Sesión
+                        </a>
+                    {% endif %}
+                </div>
+
+            <button id="darkModeToggle" 
+            class="btn btn-outline-secondary mb-2 mb-lg-0 me-lg-2 ms-2" type="button">
+            </button>
+            </div>
+        </div>
+    </nav>
+    <div class="modal fade bg-white" id="templatemo_search" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="w-100 pt-1 mb-5 text-right">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="" method="get" class="modal-content modal-body border-0 p-0">
+                <div class="input-group mb-2">
+                    <input type="text" class="form-control" id="inputModalSearch" name="q" placeholder="Buscar ...">
+                    <button type="submit" class="input-group-text bg-primary text-light">
+                        <i class="fa fa-fw fa-search text-white"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    {% block contenido %}
+        
+    {% endblock %}
+    
+    <footer class="bg-dark" id="tempaltemo_footer">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-md-4 pt-5">
+                    <h2 class="h2 text-primary border-bottom pb-3 border-light logo">Grupo 7 - Informatorio 2025</h2>
+                    <ul class="list-unstyled text-light footer-link-list">
+                        <li>
+                            <i class="fas fa-map-marker-alt fa-fw"></i>
+                            Dirección: Calle los códigos 3108
+                        </li>
+                        <li>
+                            <i class="fa fa-phone fa-fw"></i>
+                            <a class="text-decoration-none" href="tel:010-020-0340">3264-987654</a>
+                        </li>
+                        <li>
+                            <i class="fa fa-envelope fa-fw"></i>
+                            <a class="text-decoration-none" href="mailto:info@grupo7.com">info@grupo7.com</a>
+                        </li>
+                    </ul>
+                </div>
+
+
+                <div class="col-md-4 pt-5">
+                    <h2 class="h2 text-light border-bottom pb-3 border-light">Mapa del sitio</h2>
+                    <ul class="list-unstyled text-light footer-link-list">
+                        <li><a class="text-decoration-none" href="{% url 'index' %}">Inicio</a></li>
+                        <li><a class="text-decoration-none" href="{% url 'index' %}">Acerca de nosotros</a></li>
+                        <li><a class="text-decoration-none" href="{% url 'apps.articulo:articulos' %}">Artículos</a></li>
+                        <li><a class="text-decoration-none" href="{% url 'contacto' %}">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="row text-light mb-4">
+                <div class="col-12 mb-3">
+                    <div class="w-100 my-3 border-top border-light"></div>
+                </div>
+                <div class="col-auto me-auto">
+                    <ul class="list-inline text-left footer-icons">
+                        <li class="list-inline-item border border-light rounded-circle text-center">
+                            <a class="text-light text-decoration-none" target="_blank" href="http://facebook.com/"><i class="fab fa-facebook-f fa-lg fa-fw"></i></a>
+                        </li>
+                        <li class="list-inline-item border border-light rounded-circle text-center">
+                            <a class="text-light text-decoration-none" target="_blank" href="https://www.instagram.com/"><i class="fab fa-instagram fa-lg fa-fw"></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+            </div>
+        </div>
+
+
+
+    </footer>
+
+    <script src="{% static 'assets/js/jquery-1.11.0.min.js' %}"></script>
+    <script src="{% static 'assets/js/jquery-migrate-1.2.1.min.js' %}"></script>
+    
+    <script src="{% static 'assets/js/bootstrap.bundle.min.js' %}"></script>
+    
+    <script src="{% static 'assets/js/templatemo.js' %}"></script>
+    <script src="{% static 'assets/js/custom.js' %}"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    {% if messages %}
+        {% for message in messages %}
+            <script>
+                Swal.fire({
+                    'title': 'Notificación',
+                    'text': '{{ message }}',
+                    'icon': '{{ message.tags|default:"info" }}', 
+                    'confirmButtonColor': '#0d6efd'
+                })
+            </script>
+        {% endfor %}
+    {% endif %}
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggleButton = document.getElementById('darkModeToggle');
+            const body = document.body;
+            const logoImg = document.getElementById('logo-img');
+
+            const logoLight = "{% static 'assets/img/logo-black.png' %}"; // León Negro (Fondo claro)
+            const logoDark = "{% static 'assets/img/logo-white.png' %}";   // León Blanco (Fondo oscuro)
+            
+            const moonIcon = '🌙';
+            const sunIcon = '☀️';
+
+            const savedTheme = localStorage.getItem('theme');
+            
+            // establecer estado
+            function setDarkTheme(isDark) {
+                if (isDark) {
+                    body.classList.add('dark-mode');
+                    toggleButton.textContent = sunIcon;
+                    logoImg.src = logoDark; // logo blanco
+                } else {
+                    body.classList.remove('dark-mode');
+                    toggleButton.textContent = moonIcon;
+                    logoImg.src = logoLight; // logo negro
+                }
+            }
+
+            // Chequeo inicial al cargar la página
+            if (savedTheme === 'dark') {
+                setDarkTheme(true);
+            } else {
+                setDarkTheme(false);
+            }
+    
+            // Evento click
+            toggleButton.addEventListener('click', () => {
+                if (body.classList.contains('dark-mode')) {
+                    // Cambiar a Claro
+                    setDarkTheme(false);
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    // Cambiar a Oscuro
+                    setDarkTheme(true);
+                    localStorage.setItem('theme', 'dark');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

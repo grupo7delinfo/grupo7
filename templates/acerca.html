@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Acerca de Nosotros - Grupo 7{% endblock %}
+
+{% block contenido %}
+
+<section class="bg-primary text-white py-5">
+    <div class="container text-center">
+        <div class="row py-lg-5">
+            <div class="col-lg-6 col-md-8 mx-auto">
+                <h1 class="fw-light display-4">Somos el Grupo 7</h1>
+                <p class="lead text-white-50">
+                    Pasión por el código, innovación desde el Chaco y la búsqueda constante de soluciones digitales.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6 mb-4 mb-md-0">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                     alt="Trabajo en equipo" class="img-fluid rounded shadow hover-zoom">
+            </div>
+            <div class="col-md-6">
+                <h2 class="h2 text-primary fw-bold mb-4">Más que código, un equipo.</h2>
+                <p class="text-muted lead">
+                    Nuestra historia comienza en el <strong>Informatorio</strong>, un espacio de formación intensiva en la provincia del Chaco.
+                </p>
+                <p>
+                    El <strong>Grupo 7</strong> nació con un objetivo claro: no solo aprender a programar en Django, sino crear experiencias web que marquen la diferencia. Lo que comenzó como un desafío académico, se transformó en una sinergia de talentos.
+                </p>
+                <p>
+                    Combinamos lógica y creatividad. Creemos que la tecnología es la herramienta más poderosa para transformar ideas en realidad. Este blog es el resultado de horas de depuración, aprendizaje colaborativo y mucho café.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="h1 fw-bold">Conoce a los Protagonistas</h2>
+            <p class="text-muted">Las mentes detrás del teclado.</p>
+        </div>
+
+        <div class="row justify-content-center">
+            
+            <div class="col-md-5 mb-4">
+                <div class="card h-100 shadow border-0 team-card">
+                    <div class="overflow-hidden text-center pt-4 bg-light">
+                        <img src="{% static 'assets/img/avatar_yohana.png' %}" 
+                             onerror="this.src='https://ui-avatars.com/api/?name=Yohana+Fretes&background=0D6EFD&color=fff&size=200'"
+                             class="rounded-circle img-fluid border border-4 border-white shadow-sm" 
+                             style="width: 150px; height: 150px; object-fit: cover;" 
+                             alt="Yohana Yanina Fretes">
+                    </div>
+                    <div class="card-body text-center">
+                        <h3 class="h4 fw-bold mt-3">Yohana Yanina Fretes</h3>
+                        <p class="text-primary fw-bold">Desarrolladora Full Stack</p>
+                        <p class="card-text text-muted px-3">
+                            La arquitecta de soluciones. Aportando una visión detallista y una capacidad única para estructurar la lógica compleja del backend, asegurando que cada funcionalidad sea robusta y eficiente.
+                        </p>
+                        <div class="mt-4">
+                            <a href="#" class="text-muted me-3"><i class="fab fa-linkedin fa-lg"></i></a>
+                            <a href="#" class="text-muted me-3"><i class="fab fa-github fa-lg"></i></a>
+                            <a href="mailto:yohana@example.com" class="text-muted"><i class="fas fa-envelope fa-lg"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-5 mb-4">
+                <div class="card h-100 shadow border-0 team-card">
+                    <div class="overflow-hidden text-center pt-4 bg-light">
+                        <img src="{% static 'assets/img/avatar_gianluca.png' %}" 
+                             onerror="this.src='https://ui-avatars.com/api/?name=Gianluca+Velarde&background=212529&color=fff&size=200'"
+                             class="rounded-circle img-fluid border border-4 border-white shadow-sm" 
+                             style="width: 150px; height: 150px; object-fit: cover;" 
+                             alt="Gianluca Velarde">
+                    </div>
+                    <div class="card-body text-center">
+                        <h3 class="h4 fw-bold mt-3">Gianluca Velarde</h3>
+                        <p class="text-primary fw-bold">Desarrollador Full Stack</p>
+                        <p class="card-text text-muted px-3">
+                            Creatividad y código. Dando vida a la interfaz de usuario y optimizar la experiencia del visitante, transformando líneas de código en un diseño visualmente impactante.
+                        </p>
+                        <div class="mt-4">
+                            <a href="#" class="text-muted me-3"><i class="fab fa-linkedin fa-lg"></i></a>
+                            <a href="#" class="text-muted me-3"><i class="fab fa-github fa-lg"></i></a>
+                            <a href="mailto:gianluca@example.com" class="text-muted"><i class="fas fa-envelope fa-lg"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="bg-primary text-white py-5">
+    <div class="container text-center">
+        <h3 class="mb-4">Stack Tecnológico</h3>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="d-flex justify-content-around align-items-center flex-wrap gap-3">
+                    <span class="h5"><i class="fab fa-python fa-2x"></i><br>Python</span>
+                    <span class="h5"><i class="fas fa-code fa-2x"></i><br>Django</span>
+                    <span class="h5"><i class="fab fa-html5 fa-2x"></i><br>HTML5</span>
+                    <span class="h5"><i class="fab fa-css3-alt fa-2x"></i><br>Bootstrap</span>
+                    <span class="h5"><i class="fas fa-database fa-2x"></i><br>SQL</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

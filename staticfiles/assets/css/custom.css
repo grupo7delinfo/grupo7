@@ -1,0 +1,178 @@
+/* =========================================
+   1. DEFINICIÓN DE VARIABLES (LOS COLORES)
+   ========================================= */
+   :root {
+    /* --- TEMA CLARO (Default) --- */
+    /* --primary-color: #59ab6e;       /* El verde original */
+    /* --primary-hover: #69bb7e;       /* Verde más claro para hover */
+
+    --primary-color: #0d6efd;       /* CAMBIO DE COLOR A AZUL */        
+    --primary-hover: #0b5ed7;       /* CAMBIO DE COLOR A AZUL */ 
+    --bg-body: #ffffff;             /* Fondo de la página */
+    --bg-surface: #e9eef5;          /* Fondo gris claro (hero, secciones) */
+    --bg-dark-elements: #212934;    /* Fondo oscuro original (nav superior, footer) */
+    --text-main: #212934;           /* Texto principal oscuro */
+    --text-muted: #bcbcbc;          /* Texto gris */
+    --text-inverse: #ffffff;        /* Texto sobre fondos oscuros */
+    --card-bg: #ffffff;             /* Fondo de tarjetas/productos */
+}
+
+/* --- TEMA OSCURO (Dark Mode) --- */
+.dark-mode {
+    --primary-color: #3d8bfd;       /* Un azul un poco más brillante para fondo negro */
+    --primary-hover: #0d6efd;
+    --bg-body: #121212;             /* Fondo negro profundo */
+    --bg-surface: #1e1e1e;          /* Fondo para secciones alternas */
+    --bg-dark-elements: #0f0f0f;    /* Nav y footer aún más oscuros */
+    --text-main: #e0e0e0;           /* Texto claro */
+    --text-muted: #a0a0a0;
+    --text-inverse: #e0e0e0;        /* Texto sobre fondos oscuros */
+    --card-bg: #1e1e1e;             /* Tarjetas oscuras */
+}
+
+/* =========================================
+   2. APLICACIÓN GLOBAL
+   ========================================= */
+body {
+    background-color: var(--bg-body) !important;
+    color: var(--text-main) !important;
+    transition: background-color 0.3s, color 0.3s; /* Transición suave */
+}
+
+/* Títulos y enlaces globales */
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3 {
+    color: var(--text-main) !important;
+}
+
+a {
+    text-decoration: none;
+    color: var(--text-main);
+}
+
+/* =========================================
+   3. OVERRIDES ESPECÍFICOS DE TEMPLATEMO
+   ========================================= */
+
+/* --- Navbar Superior (Negra) --- */
+#templatemo_nav_top {
+    background-color: var(--bg-dark-elements) !important;
+    color: var(--text-muted) !important;
+}
+
+/* --- Navbar Principal (Blanca/Gris) --- */
+.navbar-light, .navbar {
+    background-color: var(--bg-body) !important;
+}
+#templatemo_main_nav a.nav-link {
+    color: var(--text-main) !important;
+}
+#templatemo_main_nav a.nav-link:hover {
+    color: var(--primary-color) !important;
+}
+
+/* --- Colores de Fondo Utilitarios --- */
+.bg-light {
+    background-color: var(--bg-surface) !important;
+}
+.bg-dark {
+    background-color: var(--bg-dark-elements) !important;
+}
+.bg-success {
+    background-color: var(--primary-color) !important;
+}
+
+/* --- Textos Utilitarios --- */
+.text-success {
+    color: var(--primary-color) !important;
+}
+.text-muted {
+    color: var(--text-muted) !important;
+}
+.text-light {
+    color: var(--text-inverse) !important;
+}
+
+/* --- Botones --- */
+.btn-success {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    color: #fff !important; /* El texto del botón siempre blanco */
+}
+.btn-success:hover {
+    background-color: var(--primary-hover) !important;
+}
+
+/* --- Hero Carousel (La sección grande gris al inicio) --- */
+#template-mo-zay-hero-carousel {
+    background: var(--bg-surface) !important;
+}
+#template-mo-zay-hero-carousel .h1 {
+    color: var(--text-main) !important;
+}
+#template-mo-zay-hero-carousel p {
+    color: var(--text-main) !important;
+}
+
+/* --- Productos / Cards --- */
+.card {
+    background-color: var(--card-bg) !important;
+    border: 1px solid var(--bg-surface);
+}
+.card-body {
+    color: var(--text-main) !important;
+}
+.product-wap .h3 a, .product-wap a {
+    color: var(--text-main) !important;
+}
+
+/* --- Footer --- */
+#tempaltemo_footer {
+    background-color: var(--bg-dark-elements) !important;
+    color: var(--text-muted) !important;
+    border-top: 1px solid #333;
+}
+#tempaltemo_footer h2, #tempaltemo_footer h3, #tempaltemo_footer .h2, #tempaltemo_footer .text-light {
+    color: var(--text-inverse) !important;
+}
+#tempaltemo_footer a {
+    color: var(--text-muted) !important;
+}
+#tempaltemo_footer a:hover {
+    color: var(--primary-color) !important;
+}
+
+/* Inputs en modo oscuro (Buscador, newsletter) */
+.dark-mode input.form-control {
+    background-color: var(--bg-dark-elements);
+    border-color: #444;
+    color: var(--text-main);
+}
+
+/* --- Estilos para la página ACerca de Nosotros --- */
+
+/* Efecto de elevación en las tarjetas del equipo */
+.team-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-10px); /* Sube 10px */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15) !important; /* Sombra más fuerte */
+}
+
+/* Efecto para la imagen de "Nuestra Historia" */
+.hover-zoom {
+    transition: transform 0.5s ease;
+}
+.hover-zoom:hover {
+    transform: scale(1.02);
+}
+
+/* Ajuste de iconos en Dark Mode */
+.dark-mode .team-card {
+    background-color: var(--bg-dark-elements) !important;
+    color: var(--text-main);
+}
+.dark-mode .team-card .bg-light {
+    background-color: #2c2c2c !important; /* Fondo gris oscuro detrás de la foto circular */
+}
